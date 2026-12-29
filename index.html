@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Produktfinder: Konzept</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Konzept für eine Software, die Dropshipping-Produkte sammelt, prüft und mit 0 bis 100 Punkten bewertet.">
+<meta name="theme-color" content="#ffc629"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--y:#ffc629;--p:#0b474d;--r:#c93312;--ink:#14211f;--line:#cfd6d3;--soft:#f3f4ef}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+.y{background:var(--y)}.p{background:var(--p);color:#fff}.s{background:var(--soft)}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.06;margin:0 0 18px;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{margin:0 0 4px;font-size:19px;line-height:1.25}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-bottom:clamp(28px,4vw,52px)}header .l{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;font-stretch:112%;margin-right:auto;text-decoration:none}header img{width:46px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}nav a{padding:10px 0;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px)}
+.app{background:#fff;border-radius:16px;box-shadow:0 18px 0 #e0a500;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);overflow:hidden;margin-top:34px}
+.list{padding:18px}.list button{width:100%;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 12px;cursor:pointer}.list button:hover{background:var(--soft)}.list button[aria-pressed=true]{background:#fff3cc}
+.n{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}.list b,.list small{display:block}small{font-size:14px;color:#4c5b58}
+.tag{font-size:14px;font-weight:700;padding:5px 10px;border-radius:6px;white-space:nowrap}.t0{background:#cdebd6;color:#0f4a25}.t1{background:#ffe49a;color:#5c4000}.t2{background:#e3e7e5;color:#35433f}.t3{background:#ffd8cf;color:#7d1b05}
+.det{background:var(--p);color:#fff;padding:24px}.det h3{font-size:22px}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:15px;margin-top:9px}.bar i{grid-column:1/-1;height:9px;border-radius:5px;background:#2b6167;overflow:hidden}.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--y)}.det p{margin:16px 0 0;font-size:16px}
+.note{font-size:15px;margin:34px 0 0}
+ol.st{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}ol.st li{border-top:6px solid var(--y);padding-top:12px}.y ol.st li{border-color:var(--p)}ol.st p{font-size:16px;margin:0}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px}
+.w{display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}.w .n{font-size:36px;color:var(--p)}.w p{margin:0;font-size:16px}
+.calc{display:grid;gap:14px}.calc label{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center}.calc input{font:inherit;font-weight:600;padding:10px;min-height:46px;width:100%;border:2px solid #7aa0a3;border-radius:8px;text-align:right;color:var(--ink);background:#fff}
+.res{display:grid;gap:18px;align-content:start}.res div{border-radius:12px;padding:20px;background:#fff;color:var(--ink)}.res .win{background:var(--y)}.res strong{display:block;font-size:clamp(38px,5vw,56px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}.res small{color:inherit}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}thead th{border-bottom:3px solid var(--ink)}
+footer{font-size:15px}footer img{width:40px;display:block;margin-bottom:12px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.list{padding:8px}.list button{grid-template-columns:42px minmax(0,1fr)}.list .tag{grid-column:2;justify-self:start}.n{font-size:28px}thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}td,tbody th{display:block;border:0;padding:2px 0}td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="band y"><div class="in">
+<header><a class="l" href="#top" id="top"><img src="logo.svg" alt="">Produktfinder</a><nav aria-label="Bereiche"><a href="#ablauf">Ablauf</a><a href="#rechner">Gewinnrechner</a><a href="#daten">Daten</a><a href="#plan">Plan</a></nav></header>
+<h1>Finde Produkte, bei denen nach allen Kosten etwas übrig bleibt</h1>
+<p>Der Produktfinder sammelt Ideen für dein Dropshipping, sortiert Ungeeignetes aus und bewertet den Rest mit 0 bis 100 Punkten. Du entscheidest, was du testest.</p>
+<div class="app"><div class="list" id="list"></div><div class="det" id="det" aria-live="polite"></div></div>
+<p class="note">Entwurf der Software zum Ausprobieren: Tippe auf ein Produkt. Alle Produkte und Zahlen sind erfundene Beispiele. Der Betrag gilt pro Verkauf, vor Werbekosten.</p>
+</div></div>
+
+<section class="band" id="ablauf"><div class="in"><h2>Vom Lieferantenkatalog zur kurzen Rangliste</h2>
+<ol class="st"><li><h3>Sammeln</h3><p>Produkte kommen aus dem Lieferantenkatalog. Eigene Ideen gibst du als Link oder Stichwort ein.</p></li><li><h3>Aussortieren</h3><p>Was gegen eine feste Regel verstößt, fällt sofort heraus.</p></li><li><h3>Bewerten</h3><p>Der Rest bekommt Punkte in fünf Bereichen.</p></li><li><h3>Erklären</h3><p>Eine KI schreibt kurz auf, was dafür und dagegen spricht.</p></li><li><h3>Entscheiden</h3><p>Ohne deinen Klick wird nichts verkauft oder beworben.</p></li></ol></div></section>
+
+<section class="band s"><div class="in two"><div><h2>Fünf Bereiche ergeben 100 Punkte</h2><div id="w"></div></div>
+<div><h2>Diese Produkte fliegen sofort raus</h2><ul><li>Vor Werbekosten bleiben weniger als 10 € pro Verkauf.</li><li>Die Lieferung nach Deutschland dauert länger als 7 Tage.</li><li>Es besteht Verdacht auf Markenfälschung oder ein geschütztes Design.</li><li>Nachweise zu Sicherheit oder Verpackung fehlen.</li><li>Die Produktart ist heikel, etwa Kosmetik, Nahrungsergänzung, Medizinprodukte oder Spielzeug für Kleinkinder.</li></ul>
+<h3 style="margin-top:28px">Was die Punkte bedeuten</h3><p>Ab 75 lautet die Empfehlung „Testen“, von 60 bis 74 „Beobachten“, darunter „Verwerfen“. Die Werte sind ein Startvorschlag und werden mit echten Testergebnissen angepasst.</p><p>Verkaufserfolge sagt die Software nicht voraus. Ob Kunden kaufen, zeigt erst ein kleiner Test mit echter Werbung.</p></div></div></section>
+
+<section class="band p" id="rechner"><div class="in"><h2>Billiger Einkauf in China ist nicht immer günstiger</h2>
+<p>Bei Direktlieferung kommen pro Warenposition <a href="https://www.ihk.de/rhein-neckar/international/export-import/einfuhr/zoelle-fuer-kleinsendungen-aus-drittstaaten-ab-1-juli-2026--4882662">3 € Zoll</a> und <a href="https://www.ihk.de/karlsruhe/fachthemen/international/aktuelles/zoll-handling-fee-ab-1-11-2026-bei-der-einfuhr-von-7206342">2 € Abfertigungsgebühr</a> dazu. Ändere die Beispielwerte und vergleiche.</p>
+<div class="two" style="margin-top:28px"><div class="calc" id="calc"></div><div class="res"><div id="b0"><small>Direkt aus China bleiben</small><strong></strong></div><div id="b1"><small>Aus dem EU-Lager bleiben</small><strong></strong></div><p id="say" aria-live="polite"></p></div></div>
+<p style="font-size:15px;margin-top:26px">Betrag pro Verkauf für Werbung und Gewinn. Vereinfachte Rechnung mit 19 % Mehrwertsteuer, 1,20 € Zahlungsgebühr und 1,50 € Rücklage für Retouren (angenommen). Der Zoll gilt so für Sendungen unter 150 €, die über das EU-Verfahren IOSS angemeldet werden. Die Abfertigungsgebühr war zum 1. November 2026 angekündigt. Ob sie schon erhoben wird, bitte beim Zoll prüfen. Keine Steuerberatung.</p></div></section>
+
+<section class="band" id="daten"><div class="in"><h2>Daten aus Quellen mit offiziellem Zugang</h2>
+<table><thead><tr><th>Quelle</th><th>Was sie liefert</th><th>Zugang</th></tr></thead><tbody>
+<tr><th>CJ Dropshipping</th><td>Produkte, Preise, Lagerbestand nach Land</td><td data-l="Zugang"><a href="https://developers.cjdropshipping.com/en/api/api2/standard/points.html">Kostenloses Tageskontingent</a></td></tr>
+<tr><th>Keepa</th><td>Preis- und Rangverlauf bei Amazon als Hinweis auf Nachfrage</td><td data-l="Zugang">Ab etwa <a href="https://revenuegeeks.com/software/keepa/api">29 € im Monat</a> laut Vergleichsseite</td></tr>
+<tr><th>Meta-Werbebibliothek</th><td>Laufende Anzeigen in der EU und ihre Reichweite</td><td data-l="Zugang"><a href="https://www.shortsintel.com/guides/meta-ad-library-api">Nach Ausweisprüfung</a>, ohne Werbeausgaben</td></tr>
+<tr><th>Google Trends</th><td>Ob das Suchinteresse steigt oder fällt</td><td data-l="Zugang"><a href="https://developers.google.com/search/apis/trends">Testversion mit Bewerbung</a>, bis dahin von Hand</td></tr></tbody></table></div></section>
+
+<section class="band y" id="plan"><div class="in"><h2>Erst die Bewertung prüfen, dann programmieren</h2><p>Jede Stufe ist einzeln nutzbar. Weiter geht es nur, wenn die vorherige überzeugt.</p>
+<ol class="st" id="plan-l"><li><h3>Bewertung prüfen</h3><p>20 Produkte in einer Tabelle bewerten. Bekannte gute Produkte müssen klar vor schlechten liegen.</p></li><li><h3>Erste Version</h3><p>Lieferantenkatalog, Aussortieren, Gewinnrechner und Rangliste auf dem eigenen Computer.</p></li><li><h3>Mehr Daten</h3><p>Amazon-Verlauf, Werbebibliothek und die Einschätzung der KI kommen dazu.</p></li><li><h3>Echte Tests</h3><p>Etwa 10 Produkte mit kleinem Werbebudget testen und Ergebnisse eintragen.</p></li><li><h3>Ausbau</h3><p>Bei Bedarf täglicher Lauf im Internet, Übergabe an den Shop und Zugang fürs Team.</p></li></ol></div></section>
+
+<section class="band"><div class="in"><h2>Rechtliches gehört in die Bewertung</h2><div class="two"><div><h3>Produktsicherheit</h3><p>Sitzt der Lieferant außerhalb des Europäischen Wirtschaftsraums, ist der Händler <a href="https://www.it-recht-kanzlei.de/dropshipping-rechtliche-anforderungen-verantwortlichkeiten.html">in der Regel selbst verantwortlich</a>.</p></div><div><h3>Verpackung</h3><p>Steht der Lieferant nicht im Register LUCID, <a href="https://www.it-recht-kanzlei.de/ppwr-verantwortlichkeit-fulfillment-dropshipping.html">darf die Ware nicht verkauft werden</a>.</p></div><div><h3>Widerruf</h3><p>Onlineshops brauchen seit dem 19. Juni 2026 einen <a href="https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/widerrufsbutton-ab-juni-2026-6975440">Widerrufsbutton</a>.</p></div></div></div></section>
+<footer class="band p"><div class="in"><img src="logo.svg" alt=""><p>Produktfinder, Konzept vom 29. Dezember 2026. Die Software ist noch nicht gebaut. Die Hinweise ersetzen keine Rechts- oder Steuerberatung.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),eu=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const A=[['Nachfrage',25,'Wird es gesucht und gekauft, oder ist es nur ein kurzer Hype?'],['Gewinn',25,'Was bleibt nach allen Kosten außer Werbung?'],['Wettbewerb',20,'Wie viele verkaufen es schon, und zu welchem Preis?'],['Lieferung',15,'EU-Lager, Lieferzeit, Bestand und Verlässlichkeit'],['Werbetauglichkeit',15,'Versteht man den Nutzen in wenigen Sekunden im Video?']];
+const X=[['Hundebürste mit Auffangbehälter','Haustier',13.23,[20,21,13,12,13],'Der Nutzen ist in wenigen Sekunden im Video sichtbar. Risiko: Es gibt schon mehrere ähnliche Angebote.'],['Packwürfel-Set, 6 Teile','Reise',11.6,[18,17,9,13,9],'Vor der Reisezeit gefragt und leicht zu versenden. Risiko: viele Anbieter mit sehr ähnlicher Ware.'],['Kabel-Organizer','Büro',10.2,[15,14,10,12,6],'Einfache Ware mit wenig Retouren. Risiko: Im Video fällt sie kaum auf, und der Gewinn ist knapp.'],['LED-Nachtlicht mit Akku','Nachweise fehlen',0,null,'Der Lieferant hat die Prüfnachweise nicht vorgelegt. Deshalb wird das Produkt gar nicht erst bewertet.']];
+const T=['Testen','Beobachten','Verwerfen','Ausgeschlossen'],sum=x=>x[3]?x[3].reduce((a,b)=>a+b):null,lv=s=>s===null?3:s>=75?0:s>=60?1:2;
+const show=k=>{$('list').innerHTML=X.map((x,i)=>{const s=sum(x);return `<button id="pr${i}" aria-pressed="${i===k}"><span class="n">${s??'–'}</span><span><b>${x[0]}</b><small>${x[1]}${s?', bleiben '+eu(x[2]):''}</small></span><span class="tag t${lv(s)}">${T[lv(s)]}</span></button>`}).join('');
+const x=X[k];$('det').innerHTML=`<h3>${x[0]}</h3>`+(x[3]?A.map((a,i)=>`<div class="bar"><span>${a[0]}</span><b>${x[3][i]} von ${a[1]}</b><i style="--w:${x[3][i]/a[1]*100}%"></i></div>`).join(''):'')+`<p>${x[4]}</p>`;
+X.forEach((_,i)=>$('pr'+i).onclick=()=>{show(i);$('pr'+i).focus()})};show(0);
+$('w').innerHTML=A.map(a=>`<div class="w"><span class="n">${a[1]}</span><div><h3>${a[0]}</h3><p>${a[2]}</p></div></div>`).join('');
+const F=[['preis','Verkaufspreis',34.9],['ec','Einkauf China',6],['vc','Versand China',3.5],['ee','Einkauf EU-Lager',8.5],['ve','Versand EU-Lager',4.9]];
+$('calc').innerHTML=F.map(f=>`<label for="${f[0]}">${f[1]} in €<input id="${f[0]}" inputmode="decimal" value="${f[2].toFixed(2).replace('.',',')}"></label>`).join('');
+const calc=()=>{const v=F.map(f=>parseFloat($(f[0]).value.replace(',','.'))),r=v=>Math.round(v*100)/100,ok=v.every(n=>n>=0);const n=r(v[0]/1.19),c=r(n-v[1]-v[2]-5-2.7),e=r(n-v[3]-v[4]-2.7);
+$('b0').lastChild.textContent=ok?eu(c):'–';$('b1').lastChild.textContent=ok?eu(e):'–';$('b0').className=ok&&c>e?'win':'';$('b1').className=ok&&e>c?'win':'';
+$('say').textContent=!ok?'Bitte in jedes Feld eine Zahl eintragen.':(c===e?'Beide Wege bringen gleich viel.':(e>c?'Das EU-Lager':'Die Direktlieferung')+' bringt hier '+eu(r(Math.abs(e-c)))+' mehr pro Verkauf.')+(Math.max(c,e)<10?' Beide liegen unter der Grenze von 10 €, das Produkt würde aussortiert.':'')};
+$('calc').oninput=calc;calc();
+}</script></body></html>
